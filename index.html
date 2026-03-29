@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STICKER TECH STORE</title>
+    <link rel="shortcut icon" href="img/PP 01.jpg" type="image/x-icon">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bebas: ['Bebas Neue', 'cursive'],
+                        syne:  ['Syne', 'sans-serif'],
+                        dm:    ['DM Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'ticker':      'ticker 20s linear infinite',
+                        'float':       'float 7s ease-in-out infinite',
+                        'spin-slow':   'spin 14s linear infinite',
+                        'scan':        'scan 3.5s ease-in-out infinite',
+                        'loader-bar':  'loaderBar 2s ease-in-out forwards',
+                        'bounce-cart': 'bounceCart 0.4s ease',
+                        'spinner':     'spinner 1.2s linear infinite',
+                    },
+                    keyframes: {
+                        ticker:     { '0%':{ transform:'translateX(0)' }, '100%':{ transform:'translateX(-50%)' } },
+                        float:      { '0%,100%':{ transform:'translateY(0)' }, '50%':{ transform:'translateY(-20px)' } },
+                        scan:       { '0%':{ top:'0%' }, '50%':{ top:'95%' }, '100%':{ top:'0%' } },
+                        loaderBar:  { '0%':{ width:'0%' }, '100%':{ width:'100%' } },
+                        bounceCart: { '0%,100%':{ transform:'scale(1)' }, '50%':{ transform:'scale(1.3)' } },
+                        spinner:    { '0%':{ transform:'rotate(0deg)' }, '100%':{ transform:'rotate(360deg)' } },
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="text-white antialiased grid-bg">
+
+    <!-- LOADER -->
+    <div id="loader" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-6" style="background:var(--navy)">
+        <div class="relative">
+            <div class="w-16 h-16 rounded-full border-2 animate-[spinner_1.2s_linear_infinite]" style="border-color:var(--navy3);border-top-color:var(--b2)"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <img src="img/earth.png" alt="Logo Loader" class="w-8 h-8 object-contain">
+            </div>
+        </div>
+        <div class="text-center">
+            <p class="font-bebas text-2xl tracking-widest" style="color:var(--acc)">STICKER TECH</p>
+            <p class="text-xs text-white/30 tracking-[.3em] mt-1 font-dm">LOADING STORE...</p>
+        </div>
+        <div class="w-48 h-1 rounded-full overflow-hidden" style="background:var(--navy3)">
+            <div class="h-full animate-[loaderBar_2s_ease-in-out_forwards]" style="background:var(--b2)"></div>
+        </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="fixed top-0 left-0 right-0 z-[60] py-2 tick-wrap" style="background:var(--b2)">
+        <div class="tick-inner animate-[ticker_20s_linear_infinite]">
+            <span>TIDAK MUDAH LUNTUR</span><span class="dot">✦</span><span>PREMIUM VINYL</span><span class="dot">✦</span>
+            <span>KUALITAS TERBAIK</span><span class="dot">✦</span><span>STIKER TINGGAL TEMPEL</span><span class="dot">✦</span>
+            <span>TAHAN AIR</span><span class="dot">✦</span><span>GARANSI JIKA BARANG RUSAK</span><span class="dot">✦</span>
+            <span>DESIGN MODERN</span><span class="dot">✦</span><span>SUDAH CUTTING</span><span class="dot">✦</span>
+            <span>LEM KUAT</span><span class="dot">✦</span><span>PREMIUM STIKER</span><span class="dot">✦</span>
+            <span>STICKER AWET</span><span class="dot">✦</span><span>HARGA TERJANGKAU</span><span class="dot">✦</span>
+            <span>TAHAN AIR</span><span class="dot">✦</span><span>COCOK DITEMPEL DIMANA SAJA</span><span class="dot">✦</span>
+            <span>COCOK UTK KOLEKSI</span><span class="dot">✦</span><span>TIDAK PERLU POTONG MANUAL</span><span class="dot">✦</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5" style="top:32px">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center gap-3 group">
+                    <img src="img/PP 01.jpg" alt="Logo Sticker Tech" class="w-9 h-9 object-contain rounded-lg transition-all group-hover:scale-110">
+                    <span class="font-bebas text-xl tracking-widest text-white group-hover:text-blue-400 transition-colors">STICKER TECH</span>
+                </a>
+                <div class="hidden md:flex items-center gap-10">
+                    <a href="#home" class="nl text-sm font-dm font-medium text-white/60">Home</a>
+                    <a href="#products" class="nl text-sm font-dm font-medium text-white/60">Produk</a>
+                    <a href="#testimonials" class="nl text-sm font-dm font-medium text-white/60">Testimoni</a>
+                    <a href="#faq" class="nl text-sm font-dm font-medium text-white/60">FAQ</a>
+                    <a href="#contact" class="nl text-sm font-dm font-medium text-white/60">Kontak</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative w-10 h-10 rounded-lg glass flex items-center justify-center transition-all group cursor-pointer">
+                        <i class="fas fa-shopping-bag text-white/60 group-hover:text-blue-400 transition-colors text-sm"></i>
+                        <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 bdg rounded-full items-center justify-center text-[10px] hidden flex">0</span>
+                    </button>
+                    <a href="#products" class="hidden md:flex btn-p items-center gap-2 px-5 py-2.5 rounded-lg text-sm">
+                        <i class="fas fa-bolt text-xs"></i> Order Sekarang
+                    </a>
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-lg glass flex items-center justify-center cursor-pointer">
+                        <i class="fas fa-bars text-white/60 text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden mt-4 mx-4 rounded-2xl glass border border-white/10 overflow-hidden">
+            <div class="px-6 py-5 flex flex-col gap-1">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-3 text-sm font-dm text-white/60 hover:text-blue-400 transition-colors border-b border-white/5">Home</a>
+                <a href="#products" onclick="toggleMobileMenu()" class="py-3 text-sm font-dm text-white/60 hover:text-blue-400 transition-colors border-b border-white/5">Produk</a>
+                <a href="#testimonials" onclick="toggleMobileMenu()" class="py-3 text-sm font-dm text-white/60 hover:text-blue-400 transition-colors border-b border-white/5">Testimoni</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="py-3 text-sm font-dm text-white/60 hover:text-blue-400 transition-colors border-b border-white/5">FAQ</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-3 text-sm font-dm text-white/60 hover:text-blue-400 transition-colors">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center pt-40 pb-20 overflow-hidden">
+        <div class="orb w-[500px] h-[500px] top-10 -left-40" style="background:rgba(37,99,235,.12)"></div>
+        <div class="orb w-96 h-96 bottom-10 -right-20" style="background:rgba(59,130,246,.08)"></div>
+        <div class="orb w-72 h-72 top-1/2 left-1/2 -translate-x-1/2" style="background:rgba(37,99,235,.06)"></div>
+        <div class="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-transparent via-blue-700/15 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right" data-aos-duration="900">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-8 h-px" style="background:var(--b3)"></div>
+                        <span class="sec-lbl">Premium Sticker Store</span>
+                        <span class="w-2 h-2 rounded-full animate-pulse" style="background:var(--b3)"></span>
+                    </div>
+                    <h1 class="font-bebas leading-none text-white mb-6" style="font-size:clamp(3.5rem,8.5vw,7rem)">
+                        TEMUKAN<br><span class="t-glow">STIKER</span><br>FAVORITMU
+                    </h1>
+                    <p class="text-base text-white/50 mb-10 max-w-md leading-relaxed font-dm">
+                        Kami menggunakan sistem dropshipping, produk diproduksi dan dikirim langsung oleh mitra supplier terpercaya kami untuk memastikan kualitas dan efisiensi pengiriman. Tersedia juga opsi pembayaran COD atau pembelian langsung apabila stok produk tersedia.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-14">
+                        <a href="#products" class="btn-p flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm"><i class="fas fa-shopping-bag"></i> Beli Sekarang</a>
+                        <a href="#products" class="btn-g flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm"><i class="fas fa-eye"></i> Lihat Koleksi</a>
+                    </div>
+                    <div class="flex items-stretch gap-6">
+                        <div><p class="stat-n text-5xl">2-5 Hari</p><p class="text-xs text-white/35 mt-1 tracking-wider uppercase font-dm">Estimasi Pengiriman</p></div>
+                        <div class="w-px self-stretch" style="background:rgba(255,255,255,.08)"></div>
+                        <div><p class="stat-n text-5xl">4.8</p><p class="text-xs text-white/35 mt-1 tracking-wider uppercase font-dm">Rating Bintang</p></div>
+                        <div class="w-px self-stretch" style="background:rgba(255,255,255,.08)"></div>
+                        <div><p class="stat-n text-5xl">100<span class="text-3xl">%</span></p><p class="text-xs text-white/35 mt-1 tracking-wider uppercase font-dm">Garansi Jika Barang Rusak</p></div>
+                    </div>
+                </div>
+                <div class="relative" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+                    <div class="absolute inset-8 rounded-3xl animate-[spin_14s_linear_infinite]" style="border:1px solid rgba(59,130,246,.1)"></div>
+                    <div class="relative img-frame rounded-3xl animate-[float_7s_ease-in-out_infinite]">
+                        <div class="scan-line" style="z-index:10"></div>
+                        <div class="cb tl"></div><div class="cb tr"></div><div class="cb bl"></div><div class="cb br"></div>
+                        <img src="https://i.pinimg.com/1200x/90/f9/c5/90f9c59a48025abfafa5bf0dd1295b7f.jpg" alt="Sticker Collection" class="rounded-3xl w-full object-cover relative z-[5]" style="height:520px">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-[#080e1d]/60 via-transparent to-transparent z-[6]"></div>
+                        <div class="absolute bottom-6 left-6 z-10 glass rounded-xl px-4 py-3 flex items-center gap-3" style="border:1px solid rgba(59,130,246,.2)">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(37,99,235,.2);border:1px solid rgba(59,130,246,.3)">
+                                <i class="fas fa-shield-alt text-xs" style="color:var(--b3)"></i>
+                            </div>
+                            <div><p class="text-xs font-syne font-bold text-white">Garansi Terjamin</p><p class="text-[10px] text-white/40">Jika barang rusak, kami akan ganti</p></div>
+                        </div>
+                        <div class="absolute top-6 right-6 z-10 glass rounded-xl px-4 py-3 text-center" style="border:1px solid rgba(59,130,246,.2)">
+                            <p class="font-bebas text-3xl leading-none" style="color:var(--acc)">4.8</p>
+                            <div class="stars text-[9px] mt-1">★★★★★</div>
+                            <p class="text-[9px] text-white/40 mt-0.5">Rating</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-16 rounded-full" style="background:rgba(37,99,235,.12);filter:blur(40px)"></div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+            <div class="w-px h-12 bg-gradient-to-b from-blue-400 to-transparent"></div>
+            <p class="text-[9px] tracking-[.4em] uppercase" style="color:var(--acc)">Scroll</p>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6" data-aos="fade-up">
+                <div>
+                    <p class="sec-lbl mb-3">Keunggulan Kami</p>
+                    <h2 class="font-bebas text-5xl md:text-6xl text-white tracking-wide">MENGAPA PILIH <span class="t-glow">KAMI?</span></h2>
+                </div>
+                <p class="text-sm text-white/35 max-w-xs font-dm leading-relaxed">Kami berkomitmen memberikan produk berkualitas dengan harga yang tetap terjangkau.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="bc rounded-2xl p-7 group" data-aos="fade-up" data-aos-delay="50">
+                    <div class="ir mb-5"><i class="fas fa-tint"></i></div>
+                    <h3 class="font-syne font-bold text-base text-white mb-2">Tahan Air & UV</h3>
+                    <p class="text-sm text-white/40 leading-relaxed font-dm">Material vinyl premium yang tahan air, cuaca ekstrem, dan sinar UV. Tidak mudah mengelupas atau pudar.</p>
+                </div>
+                <div class="bc rounded-2xl p-7 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="ir mb-5"><i class="fas fa-paint-brush"></i></div>
+                    <h3 class="font-syne font-bold text-base text-white mb-2">Design Modern</h3>
+                    <p class="text-sm text-white/40 leading-relaxed font-dm">Stiker dengan desain modern yang menghadirkan berbagai pilihan brand populer, cocok untuk mengekspresikan gaya dan kepribadian Anda.</p>
+                </div>
+                <div class="bc rounded-2xl p-7 group" data-aos="fade-up" data-aos-delay="150">
+                    <div class="ir mb-5"><i class="fas fa-tags"></i></div>
+                    <h3 class="font-syne font-bold text-base text-white mb-2">Harga Terjangkau</h3>
+                    <p class="text-sm text-white/40 leading-relaxed font-dm">Mulai dari Rp 15.000 saja! Kualitas premium dengan harga yang bersahabat.</p>
+                </div>
+                <div class="bc rounded-2xl p-7 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="ir mb-5"><i class="fas fa-shipping-fast"></i></div>
+                    <h3 class="font-syne font-bold text-base text-white mb-2">Estimasi Pengiriman</h3>
+                    <p class="text-sm text-white/40 leading-relaxed font-dm">Estimasi barang akan sampai dalam waktu 2–5 hari setelah pesanan kami proses, tergantung lokasi tujuan dan jasa pengiriman yang digunakan. Kami akan memastikan pesanan dikirim secepat mungkin agar segera sampai ke tangan Anda.</p>
+                </div>
+                <div class="bc rounded-2xl p-7 group" data-aos="fade-up" data-aos-delay="250">
+                    <div class="ir mb-5"><i class="fas fa-gift"></i></div>
+                    <h3 class="font-syne font-bold text-base text-white mb-2">Bonus Stiker Gratis</h3>
+                    <p class="text-sm text-white/40 leading-relaxed font-dm">Dapatkan stiker gratis secara random pada setiap pembelian minimal Rp 50.000. Stiker bonus akan dipilih secara acak dengan desain menarik sebagai bentuk apresiasi kami kepada pelanggan.</p>
+                </div>
+                <div class="bc rounded-2xl p-7 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="ir mb-5"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="font-syne font-bold text-base text-white mb-2">Garansi Produk</h3>
+                    <p class="text-sm text-white/40 leading-relaxed font-dm">Kami menyediakan garansi apabila stiker mengalami kerusakan saat dibuka, dengan syarat dan ketentuan yang berlaku.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="py-24 relative">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-700/15 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <p class="sec-lbl mb-3">Koleksi Terpilih</p>
+                <h2 class="font-bebas text-5xl md:text-6xl text-white tracking-wide mb-3">KOLEKSI <span class="t-glow">PRODUK</span></h2>
+                <p class="text-sm text-white/40 font-dm max-w-md mx-auto">Pilih dari ratusan desain stiker keren untuk berbagai kebutuhanmu.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
+                <button onclick="filterProducts('all')" data-category="all" class="filter-btn px-5 py-2 rounded-full text-xs font-syne font-bold tracking-wider uppercase transition-all border cursor-pointer" style="background:var(--b2);color:#fff;border-color:var(--b2)">Semua</button>
+                <button onclick="filterProducts('products 1')" data-category="products 1" class="filter-btn px-5 py-2 rounded-full text-xs font-syne font-bold tracking-wider uppercase transition-all glass border border-white/10 text-white/55 hover:text-blue-400 cursor-pointer">products 1</button>
+                <button onclick="filterProducts('products 2')" data-category="products 2" class="filter-btn px-5 py-2 rounded-full text-xs font-syne font-bold tracking-wider uppercase transition-all glass border border-white/10 text-white/55 hover:text-blue-400 cursor-pointer">products 2</button>
+                <button onclick="filterProducts('products 3')" data-category="products 3" class="filter-btn px-5 py-2 rounded-full text-xs font-syne font-bold tracking-wider uppercase transition-all glass border border-white/10 text-white/55 hover:text-blue-400 cursor-pointer">products 3</button>
+                <button onclick="filterProducts('products 4')" data-category="products 4" class="filter-btn px-5 py-2 rounded-full text-xs font-syne font-bold tracking-wider uppercase transition-all glass border border-white/10 text-white/55 hover:text-blue-400 cursor-pointer">products 4</button>
+            </div>
+            <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 transition-opacity duration-300"></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-24 relative">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-700/15 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <p class="sec-lbl mb-3">Social Proof</p>
+                <h2 class="font-bebas text-5xl md:text-6xl text-white tracking-wide">APA KATA <span class="t-glow">MEREKA?</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="glass border border-white/6 hover:border-blue-700/30 transition-all rounded-2xl p-7 cursor-default" data-aos="fade-up" data-aos-delay="50">
+                    <div class="stars text-xs mb-4">★★★★★</div>
+                    <p class="text-sm text-white/55 mb-6 leading-relaxed font-dm">"Stikernya bagus banget, desainnya keren dan detailnya terlihat jelas. Kualitasnya juga mantap dan sesuai dengan yang saya harapkan."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" style="border:1px solid rgba(59,130,246,.2)">
+                        <div><p class="font-syne font-bold text-sm">Andi Pratama</p><p class="text-xs text-white/30">Mahasiswa</p></div>
+                    </div>
+                </div>
+                <div class="glass border border-white/6 hover:border-blue-700/30 transition-all rounded-2xl p-7 cursor-default" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stars text-xs mb-4">★★★★★</div>
+                    <p class="text-sm text-white/55 mb-6 leading-relaxed font-dm">"Harganya terjangkau tapi kualitasnya tidak murahan. Sangat worth it dan pasti akan beli lagi di sini."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" style="border:1px solid rgba(59,130,246,.2)">
+                        <div><p class="font-syne font-bold text-sm">Sarah Amalia</p><p class="text-xs text-white/30">Designer</p></div>
+                    </div>
+                </div>
+                <div class="glass border border-white/6 hover:border-blue-700/30 transition-all rounded-2xl p-7 cursor-default" data-aos="fade-up" data-aos-delay="150">
+                    <div class="stars text-xs mb-4">★★★★<span class="opacity-30">★</span></div>
+                    <p class="text-sm text-white/55 mb-6 leading-relaxed font-dm">"Bahannya kuat, tidak mudah sobek, dan tahan air. Cocok banget dipakai di laptop maupun barang lainnya."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" style="border:1px solid rgba(59,130,246,.2)">
+                        <div><p class="font-syne font-bold text-sm">Bryan Firmansyah</p><p class="text-xs text-white/30">Gamer</p></div>
+                    </div>
+                </div>
+                <div class="glass border border-white/6 hover:border-blue-700/30 transition-all rounded-2xl p-7 cursor-default" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stars text-xs mb-4">★★★★★</div>
+                    <p class="text-sm text-white/55 mb-6 leading-relaxed font-dm">"Warnanya tajam dan tidak mudah pudar meskipun sudah dipakai beberapa waktu. Sangat puas dengan hasilnya dan terlihat premium."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" style="border:1px solid rgba(59,130,246,.2)">
+                        <div><p class="font-syne font-bold text-sm">Ahmad Fauzi</p><p class="text-xs text-white/30">office workers</p></div>
+                    </div>
+                </div>
+                <div class="glass border border-white/6 hover:border-blue-700/30 transition-all rounded-2xl p-7 cursor-default" data-aos="fade-up" data-aos-delay="250">
+                    <div class="stars text-xs mb-4">★★★★★</div>
+                    <p class="text-sm text-white/55 mb-6 leading-relaxed font-dm">"Pelayanannya cepat dan responsif, pengiriman juga tidak lama. Produk sampai dengan aman dan sesuai pesanan."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" style="border:1px solid rgba(59,130,246,.2)">
+                        <div><p class="font-syne font-bold text-sm">Dewi Lestari</p><p class="text-xs text-white/30">Content Creator</p></div>
+                    </div>
+                </div>
+                <div class="glass border border-white/6 hover:border-blue-700/30 transition-all rounded-2xl p-7 cursor-default" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stars text-xs mb-4">★★★★<span class="opacity-30">★</span></div>
+                    <p class="text-sm text-white/55 mb-6 leading-relaxed font-dm">"Packing rapi dan aman, jadi stikernya sampai dalam kondisi sempurna. Pelayanannya juga memuaskan."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=100&h=100&fit=crop" alt="" class="w-10 h-10 rounded-full object-cover" style="border:1px solid rgba(59,130,246,.2)">
+                        <div><p class="font-syne font-bold text-sm">Kevin Wijaya</p><p class="text-xs text-white/30">office workers</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 relative">
+        <div class="max-w-3xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <p class="sec-lbl mb-3">FAQ</p>
+                <h2 class="font-bebas text-5xl md:text-6xl text-white tracking-wide">PERTANYAAN <span class="t-glow">UMUM</span></h2>
+            </div>
+            <div id="faqContainer" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 relative">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-700/15 to-transparent"></div>
+        <div class="max-w-5xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <p class="sec-lbl mb-3">Get In Touch</p>
+                <h2 class="font-bebas text-5xl md:text-6xl text-white tracking-wide">HUBUNGI <span class="t-glow">KAMI</span></h2>
+                <p class="text-sm text-white/40 font-dm mt-3">Punya pertanyaan? Chat kami langsung!</p>
+            </div>
+            <div class="bc rounded-3xl p-10 md:p-14 cursor-default" data-aos="fade-up">
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all group-hover:scale-110" style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2)">
+                            <i class="fab fa-whatsapp text-2xl text-green-400"></i>
+                        </div>
+                        <p class="font-syne font-bold text-sm mb-1">WhatsApp</p>
+                        <p class="text-xs text-white/40 font-dm">+62 858-0272-0983</p>
+                    </div>
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all group-hover:scale-110" style="background:rgba(37,99,235,.1);border:1px solid rgba(59,130,246,.2)">
+                            <i class="fas fa-envelope text-2xl" style="color:var(--b3)"></i>
+                        </div>
+                        <p class="font-syne font-bold text-sm mb-1">Email</p>
+                        <p class="text-xs text-white/40 font-dm">whoismeesz@gmail.com</p>
+                    </div>
+                    <div class="text-center group cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all group-hover:scale-110" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2)">
+                            <i class="fas fa-map-marker-alt text-2xl text-purple-400"></i>
+                        </div>
+                        <p class="font-syne font-bold text-sm mb-1">Lokasi</p>
+                        <p class="text-xs text-white/40 font-dm">JL.Sanggrahan Kemudo Kec.Prambanan</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="https://wa.me/6285802720983" target="_blank" class="inline-flex items-center gap-3 px-10 py-4 rounded-2xl text-base font-syne font-bold transition-all hover:scale-105 cursor-pointer" style="background:#22c55e;color:#fff;box-shadow:0 0 25px rgba(34,197,94,.3)">
+                        <i class="fab fa-whatsapp text-xl"></i>Chat WhatsApp Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-16 pb-8" style="border-top:1px solid rgba(37,99,235,.12)">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid md:grid-cols-3 gap-10 mb-14">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <img src="img/PP 01.jpg" alt="Sticker Tech Logo" class="w-10 h-10 object-contain">
+                        <span class="font-bebas text-lg tracking-widest">STICKER TECH</span>
+                    </div>
+                    <p class="text-xs text-white/30 mb-5 leading-relaxed font-dm">Toko stiker premium dengan desain unik dan berkualitas tinggi untuk melengkapi gaya hidup digital Anda.</p>
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com/techstoresvn" target="_blank" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:text-blue-400 text-white/40 transition-all text-sm cursor-pointer" style="border:1px solid rgba(255,255,255,.07)"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@universe_essencee?is_from_webapp=1&sender_device=pc" target="_blank" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:text-blue-400 text-white/40 transition-all text-sm cursor-pointer" style="border:1px solid rgba(255,255,255,.07)"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/6285802720983" target="_blank" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:text-blue-400 text-white/40 transition-all text-sm cursor-pointer" style="border:1px solid rgba(255,255,255,.07)"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-syne font-bold text-sm mb-5">Menu Cepat</h4>
+                    <ul class="space-y-3 text-xs text-white/30 font-dm">
+                        <li><a href="#home" class="hover:text-blue-400 transition-colors cursor-pointer">Home</a></li>
+                        <li><a href="#products" class="hover:text-blue-400 transition-colors cursor-pointer">Produk</a></li>
+                        <li><a href="#testimonials" class="hover:text-blue-400 transition-colors cursor-pointer">Testimoni</a></li>
+                        <li><a href="#faq" class="hover:text-blue-400 transition-colors cursor-pointer">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-syne font-bold text-sm mb-5">Kategori</h4>
+                    <ul class="space-y-3 text-xs text-white/30 font-dm">
+                        <li><a onclick="scrollToProductsAndFilter('products 1')" class="hover:text-blue-400 transition-colors cursor-pointer">products 1</a></li>
+                        <li><a onclick="scrollToProductsAndFilter('products 2')" class="hover:text-blue-400 transition-colors cursor-pointer">products 2</a></li>
+                        <li><a onclick="scrollToProductsAndFilter('products 3')" class="hover:text-blue-400 transition-colors cursor-pointer">products 3</a></li>
+                        <li><a onclick="scrollToProductsAndFilter('products 4')" class="hover:text-blue-400 transition-colors cursor-pointer">products 4</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8" style="border-top:1px solid rgba(255,255,255,.05)">
+                <p class="text-xs text-white/20 font-dm">&copy; 2024 Sticker Tech Store. All rights reserved.</p>
+                <div class="flex gap-6 text-xs text-white/20 font-dm">
+                    <a href="#" class="hover:text-white transition-colors cursor-pointer">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors cursor-pointer">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="fixed inset-y-0 right-0 w-full md:w-96 transform translate-x-full transition-transform duration-300 z-[60]">
+        <div class="h-full flex flex-col">
+            <div class="p-6 flex justify-between items-center" style="border-bottom:1px solid rgba(37,99,235,.15)">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(37,99,235,.15);border:1px solid rgba(59,130,246,.25)">
+                        <i class="fas fa-shopping-bag text-xs" style="color:var(--b3)"></i>
+                    </div>
+                    <h3 class="font-syne font-bold text-base">Keranjang Belanja</h3>
+                </div>
+                <button onclick="toggleCart()" class="w-8 h-8 rounded-lg glass flex items-center justify-center hover:border-blue-600/40 transition-all cursor-pointer" style="border:1px solid rgba(255,255,255,.1)">
+                    <i class="fas fa-times text-white/50 text-xs"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3" style="-ms-overflow-style:none;scrollbar-width:none"></div>
+            <div class="p-5" style="border-top:1px solid rgba(37,99,235,.15)">
+                <div class="flex justify-between mb-5 items-center">
+                    <span class="text-sm text-white/45 font-dm">Total Pesanan</span>
+                    <span id="cartTotal" class="font-bebas text-2xl" style="color:var(--acc)">Rp 0</span>
+                </div>
+                <button onclick="openCheckout()" class="w-full py-3.5 btn-p rounded-xl flex items-center justify-center gap-2 text-sm tracking-wider cursor-pointer">
+                    <i class="fas fa-credit-card text-base"></i>Lanjut ke Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="cartOverlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300 cursor-pointer"></div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-8 right-8 transform translate-y-20 opacity-0 transition-all duration-300 z-[70] glass px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-4 max-w-xs" style="border:1px solid rgba(59,130,246,.2)">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(37,99,235,.15);border:1px solid rgba(59,130,246,.25)">
+            <i id="toastIcon" class="fas fa-check text-xs" style="color:var(--b3)"></i>
+        </div>
+        <div>
+            <p class="font-syne font-bold text-xs text-white">Notifikasi</p>
+            <p class="text-xs text-white/40 font-dm mt-0.5" id="toastMessage">Produk ditambahkan</p>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkoutModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4" style="overflow-y:auto">
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-md" onclick="closeCheckout()"></div>
+        <div id="checkoutBox" class="relative rounded-3xl w-full max-w-lg transform scale-95 opacity-0 transition-all duration-300 overflow-hidden" style="background:var(--navy2);border:1px solid rgba(37,99,235,.25);margin:auto">
+            <!-- Header -->
+            <div class="px-7 pt-7 pb-5 flex items-center justify-between" style="border-bottom:1px solid rgba(255,255,255,.05)">
+                <div>
+                    <h3 class="font-bebas text-2xl tracking-wider text-white">CHECKOUT</h3>
+                    <p id="stepLabel" class="text-xs text-white/35 font-dm mt-0.5">Langkah 1 dari 3 — Ringkasan Pesanan</p>
+                </div>
+                <button onclick="closeCheckout()" class="w-8 h-8 rounded-lg glass flex items-center justify-center hover:border-blue-600/40 transition-all cursor-pointer" style="border:1px solid rgba(255,255,255,.1)">
+                    <i class="fas fa-times text-white/50 text-xs"></i>
+                </button>
+            </div>
+            <!-- Step indicator -->
+            <div class="px-7 py-4 flex items-center gap-2">
+                <div id="sd1" class="step-dot active">1</div>
+                <div id="sl1" class="step-line"></div>
+                <div id="sd2" class="step-dot">2</div>
+                <div id="sl2" class="step-line"></div>
+                <div id="sd3" class="step-dot">3</div>
+            </div>
+            <!-- STEP 1: Order Summary -->
+            <div id="step1" class="px-7 pb-7">
+                <p class="text-xs font-syne font-bold text-white/40 tracking-widest uppercase mb-4">Detail Pesanan</p>
+                <div id="co-items" class="space-y-2 max-h-52 overflow-y-auto mb-5 pr-1"></div>
+                <div class="flex justify-between items-center py-4 mb-6" style="border-top:1px solid rgba(255,255,255,.07)">
+                    <span class="text-sm text-white/45 font-dm">Total Pembayaran</span>
+                    <span id="co-total" class="font-bebas text-2xl" style="color:var(--acc)">Rp 0</span>
+                </div>
+                <button onclick="goStep(2)" class="w-full py-3.5 btn-p rounded-xl flex items-center justify-center gap-2 text-sm tracking-wider cursor-pointer">
+                    Pilih Metode Pembayaran <i class="fas fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+            <!-- STEP 2: Payment Method -->
+            <div id="step2" class="px-7 pb-7 hidden">
+                <p class="text-xs font-syne font-bold text-white/40 tracking-widest uppercase mb-4">Pilih Metode Pembayaran</p>
+                <div class="space-y-3 mb-6">
+                    <div class="pay-method" onclick="selectPayment('dana', this)" id="pm-dana">
+                        <div class="pm-icon" style="background:rgba(33,150,243,.12);border:1px solid rgba(33,150,243,.25)">
+                            <svg width="28" height="28" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="40" rx="8" fill="#2196F3"/>
+                                <text x="50" y="27" font-family="Arial" font-size="18" font-weight="900" fill="white" text-anchor="middle">DANA</text>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-syne font-bold text-sm text-white">DANA</p>
+                            <p class="text-xs text-white/35 font-dm">Transfer ke nomor DANA kami</p>
+                        </div>
+                        <div id="pm-dana-check" class="w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center transition-all">
+                            <i class="fas fa-check text-[9px] text-white/0"></i>
+                        </div>
+                    </div>
+                    <div class="pay-method" onclick="selectPayment('gopay', this)" id="pm-gopay">
+                        <div class="pm-icon" style="background:rgba(0,168,132,.12);border:1px solid rgba(0,168,132,.25)">
+                            <svg width="28" height="28" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="100" height="40" rx="8" fill="#00AA84"/>
+                                <text x="50" y="27" font-family="Arial" font-size="16" font-weight="900" fill="white" text-anchor="middle">GoPay</text>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-syne font-bold text-sm text-white">GoPay</p>
+                            <p class="text-xs text-white/35 font-dm">Transfer ke nomor GoPay kami</p>
+                        </div>
+                        <div id="pm-gopay-check" class="w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center transition-all">
+                            <i class="fas fa-check text-[9px] text-white/0"></i>
+                        </div>
+                    </div>
+                </div>
+                <div id="payInfoBox" class="hidden rounded-2xl p-4 mb-5" style="background:rgba(37,99,235,.07);border:1px solid rgba(59,130,246,.2)">
+                    <p id="payInfoTitle" class="text-xs font-syne font-bold text-white/60 tracking-widest uppercase mb-2">Nomor Tujuan</p>
+                    <div id="payInfoContent" class="flex items-center justify-between">
+                        <p id="payInfoNumber" class="font-bebas text-xl" style="color:var(--acc)"></p>
+                        <button onclick="copyPayNum()" class="text-xs glass px-3 py-1.5 rounded-lg font-syne font-bold text-white/50 hover:text-blue-400 transition-all cursor-pointer" style="border:1px solid rgba(255,255,255,.1)">
+                            <i class="fas fa-copy mr-1"></i>Salin
+                        </button>
+                    </div>
+                    <p id="payInfoName" class="text-xs text-white/35 font-dm mt-1"></p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="goStep(1)" class="flex-1 py-3 btn-g rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-arrow-left text-xs"></i> Kembali
+                    </button>
+                    <button id="btn-step2-next" onclick="goStep(3)" disabled class="flex-1 py-3 btn-p rounded-xl text-sm flex items-center justify-center gap-2 opacity-40 cursor-not-allowed" style="pointer-events:none">
+                        Isi Data <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- STEP 3: Customer Data -->
+            <div id="step3" class="px-7 pb-7 hidden">
+                <p class="text-xs font-syne font-bold text-white/40 tracking-widest uppercase mb-4">Data Pengiriman</p>
+                <div id="payReminder" class="rounded-xl p-3 mb-5 flex items-center gap-3" style="background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.18)">
+                    <i class="fas fa-info-circle text-green-400 text-sm flex-shrink-0"></i>
+                    <p id="payReminderText" class="text-xs text-green-300/80 font-dm leading-relaxed"></p>
+                </div>
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-syne font-bold text-white/40 mb-2 tracking-wider uppercase">Nama Lengkap *</label>
+                        <input type="text" id="c-name" required placeholder="Nama Anda" class="inp">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-syne font-bold text-white/40 mb-2 tracking-wider uppercase">Nomor WhatsApp *</label>
+                        <input type="tel" id="c-phone" required placeholder="08xxxxxxxxxx" class="inp">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-syne font-bold text-white/40 mb-2 tracking-wider uppercase">Alamat Pengiriman *</label>
+                        <textarea id="c-address" required rows="2" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kota..." class="inp resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-syne font-bold text-white/40 mb-2 tracking-wider uppercase">Bukti Transfer (opsional)</label>
+                        <p class="text-xs text-white/30 font-dm mb-2">Upload bukti transfer ke WhatsApp setelah pembayaran dikonfirmasi.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="goStep(2)" class="flex-1 py-3 btn-g rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-arrow-left text-xs"></i> Kembali
+                    </button>
+                    <button onclick="processCheckout()" class="flex-1 py-3 rounded-xl text-sm font-syne font-bold flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-95 cursor-pointer" style="background:#22c55e;color:#fff">
+                        <i class="fab fa-whatsapp text-base"></i> Kirim ke WA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
